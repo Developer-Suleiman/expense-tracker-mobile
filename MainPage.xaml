@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="PersonalExpenseTracker.Views.MainPage"
+BackgroundColor="{StaticResource AppBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <!-- Balance summary -->
+            <Grid ColumnDefinitions="Auto,*" VerticalOptions="Start">
+
+                <!-- Icon Box -->
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource CardBg}"
+                        StrokeShape="RoundRectangle 12"
+                        HeightRequest="50"
+                        WidthRequest="50">
+                    <Label Text="💰"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           FontSize="20"
+                           FontFamily="{StaticResource StandardFontFamily}" />
+                </Border>
+
+                <!-- Labels -->
+                <VerticalStackLayout Grid.Column="1" Margin="15,0,0,0">
+
+                    <Label Text="Total Balance (One-time)"
+                           TextColor="White"
+                           FontSize="14"
+                           FontFamily="{StaticResource BoldFontFamily}" />
+
+                    <!-- Solid white total: no BalanceColorConverter -->
+                    <Label Text="{Binding TotalBalance, StringFormat='€{0:N2}'}"
+                           TextColor="White"
+                           FontSize="30"
+                           FontFamily="{StaticResource BoldFontFamily}"
+                           FontAttributes="Bold" />
+
+                    <Label Text="(Projected Monthly)"
+                           TextColor="AliceBlue"
+                           FontSize="12"
+                           FontFamily="{StaticResource StandardFontFamily}" />
+
+                    <Label Text="{Binding ProjectedMonthlyBalance, StringFormat='€{0:N2}'}"
+                           TextColor="White"
+                           FontSize="20"
+                           FontFamily="{StaticResource StandardFontFamily}"
+                           FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- Income and Expenses Cards -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+                <!-- Income Card -->
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource IncomeGreen}"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="Income"
+                               TextColor="AliceBlue"
+                               FontSize="12"
+                               FontFamily="{StaticResource StandardFontFamily}" />
+
+                        <Label Text="{Binding TotalIncome, StringFormat='€{0:N2}'}"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               FontFamily="{StaticResource BoldFontFamily}" />
+
+                        <Label Text="{Binding ProjectedMonthlyIncome, StringFormat='€{0:N2}/mo'}"
+                               TextColor="White"
+                               FontSize="11"
+                               FontFamily="{StaticResource StandardFontFamily}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Expenses Card -->
+                <Border Grid.Column="1"
+                        BackgroundColor="{StaticResource CardBg}"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="Expenses"
+                               TextColor="AliceBlue"
+                               FontSize="12"
+                               FontFamily="{StaticResource StandardFontFamily}" />
+
+                        <Label Text="{Binding TotalExpenses, StringFormat='€{0:N2}'}"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               FontFamily="{StaticResource BoldFontFamily}" />
+
+                        <Label Text="{Binding ProjectedMonthlyExpenses, StringFormat='€{0:N2}/mo'}"
+                               TextColor="White"
+                               FontSize="11"
+                               FontFamily="{StaticResource StandardFontFamily}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Overview Charts -->
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Income vs Expenses"
+                           TextColor="White"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <GraphicsView x:Name="IncomeExpenseChartView"
+                                  HeightRequest="180"
+                                  WidthRequest="180"
+                                  HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Expenses by Category"
+                           TextColor="White"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <CollectionView ItemsSource="{Binding ExpenseCategoryBreakdown}"
+                                    HeightRequest="180">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Category}"
+                                               TextColor="White"
+                                               FontSize="12" />
+
+                                        <Label Text="{Binding Amount, StringFormat='€{0:N2}'}"
+                                               TextColor="AliceBlue"
+                                               FontSize="12"
+                                               Grid.Column="1" />
+                                    </Grid>
+
+                                    <HorizontalStackLayout Spacing="0">
+                                        <BoxView WidthRequest="{Binding RelativeWidth}"
+                                                 HeightRequest="10"
+                                                 BackgroundColor="{Binding Color}"
+                                                 CornerRadius="5" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Add New Transaction -->
+            <Label Text="Add New Transaction"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 15">
+                <VerticalStackLayout Spacing="10">
+
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Description (e.g. Coffee)"
+                           PlaceholderColor="White"
+                           TextColor="White" />
+
+                    <Entry x:Name="AmountEntry"
+                           Placeholder="Amount"
+                           Keyboard="Numeric"
+                           PlaceholderColor="Wheat"
+                           TextColor="White" />
+
+                    <Picker x:Name="CategoryPicker"
+                            Title="Select Category"
+                            TitleColor="AliceBlue"
+                            TextColor="White">
+                        <Picker.Items>
+                            <x:String>Shopping</x:String>
+                            <x:String>Food</x:String>
+                            <x:String>Bills</x:String>
+                            <x:String>Transport</x:String>
+                            <x:String>Other</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="+ Add Transaction"
+                            BackgroundColor="{StaticResource ChartPurple}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Clicked="OnAddTransactionClicked"
+                            Margin="0,10,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Add New Income -->
+            <Label Text="Add New Income"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 15">
+                <VerticalStackLayout Spacing="10">
+
+                    <Entry x:Name="IncomeSourceEntry"
+                           Placeholder="Source (e.g. Salary)"
+                           PlaceholderColor="AliceBlue"
+                           TextColor="White" />
+
+                    <Entry x:Name="IncomeAmountEntry"
+                           Placeholder="Amount"
+                           Keyboard="Numeric"
+                           PlaceholderColor="AliceBlue"
+                           TextColor="White" />
+
+                    <Button Text="+ Add Income"
+                            BackgroundColor="{StaticResource ChartPurple}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Clicked="OnAddIncomeClicked"
+                            Margin="0,10,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Expenses History -->
+            <Label Text="Expenses History"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <SearchBar Text="{Binding SearchText}"
+                       Placeholder="Search expenses..."
+                       TextColor="White"
+                       PlaceholderColor="Gray"
+                       BackgroundColor="{StaticResource CardBg}"
+                       Margin="0,0,0,10" />
+
+            <CollectionView ItemsSource="{Binding FilteredExpenses}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                Margin="0,0,0,10"
+                                Padding="15"
+                                StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="White"
+                                           FontAttributes="Bold" />
+
+                                    <Label Text="{Binding Category}"
+                                           TextColor="AliceBlue"
+                                           FontSize="12" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     HorizontalOptions="End"
+                                                     Spacing="2">
+                                    <Label Text="{Binding Amount, StringFormat='-€{0:N2}'}"
+                                           TextColor="{StaticResource ExpenseRed}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           HorizontalTextAlignment="End" />
+
+                                    <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}"
+                                           TextColor="AliceBlue"
+                                           FontSize="11"
+                                           HorizontalTextAlignment="End" />
+
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Button Text="✏️"
+                                                Background="Green"
+                                                Command="{Binding BindingContext.EditExpenseCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                                CommandParameter="{Binding .}"
+                                                TextColor="White"
+                                                FontSize="16"
+                                                WidthRequest="40"
+                                                HeightRequest="40"
+                                                CornerRadius="20" />
+
+                                        <Button Text="🗑️"
+                                                Background="Red"
+                                                Command="{Binding BindingContext.DeleteExpenseCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                                CommandParameter="{Binding .}"
+                                                TextColor="White"
+                                                FontSize="16"
+                                                WidthRequest="40"
+                                                HeightRequest="40"
+                                                CornerRadius="20" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Income History -->
+            <Label Text="Income History"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <SearchBar Text="{Binding SearchText}"
+                       Placeholder="Search incomes..."
+                       TextColor="White"
+                       PlaceholderColor="Gray"
+                       BackgroundColor="{StaticResource CardBg}"
+                       Margin="0,0,0,10" />
+
+            <CollectionView ItemsSource="{Binding FilteredIncomes}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                Margin="0,0,0,10"
+                                Padding="15"
+                                StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="White"
+                                           FontAttributes="Bold" />
+
+                                    <Label Text="{Binding Category}"
+                                           TextColor="AliceBlue"
+                                           FontSize="12" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     HorizontalOptions="End"
+                                                     Spacing="2">
+                                    <Label Text="{Binding Amount, StringFormat='+€{0:N2}'}"
+                                           TextColor="AliceBlue"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           HorizontalTextAlignment="End" />
+
+                                    <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}"
+                                           TextColor="AliceBlue"
+                                           FontSize="11"
+                                           HorizontalTextAlignment="End" />
+
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Button Text="✏️"
+                                                Background="Green"
+                                                Command="{Binding BindingContext.EditIncomeCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                                CommandParameter="{Binding .}"
+                                                TextColor="White"
+                                                FontSize="16"
+                                                WidthRequest="40"
+                                                HeightRequest="40"
+                                                CornerRadius="20" />
+
+                                        <Button Text="🗑️"
+                                                Background="Red"
+                                                Command="{Binding BindingContext.DeleteIncomeCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                                CommandParameter="{Binding .}"
+                                                TextColor="White"
+                                                FontSize="16"
+                                                WidthRequest="40"
+                                                HeightRequest="40"
+                                                CornerRadius="20" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

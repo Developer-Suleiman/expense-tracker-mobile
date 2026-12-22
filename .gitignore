@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+.qodo/
+
+# Personal working notes, not part of the project
+ANALYSIS_REPORT.md
+FINAL_SUMMARY.md
+FIXES_COMPLETE_REPORT.md
+IMPLEMENTATION_COMPLETE.md
+TEST_CASES_VERIFICATION.md

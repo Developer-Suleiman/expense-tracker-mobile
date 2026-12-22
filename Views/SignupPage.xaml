@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PersonalExpenseTracker.Views.SignupPage"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20" VerticalOptions="Center">
+
+            <!-- Logo/Icon -->
+            <Border BackgroundColor="{StaticResource CardBg}" 
+                    StrokeShape="RoundRectangle 20" 
+                    HeightRequest="100" WidthRequest="100" 
+                    HorizontalOptions="Center">
+                <Label Text="📝" VerticalOptions="Center" HorizontalOptions="Center" FontSize="40"/>
+            </Border>
+
+            <!-- Title -->
+            <Label Text="Create Account" TextColor="White" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="Sign up to get started" TextColor="AliceBlue" FontSize="16" HorizontalOptions="Center"/>
+
+            <!-- Username Entry -->
+            <Border BackgroundColor="{StaticResource CardBg}" Padding="15" StrokeShape="RoundRectangle 15">
+                <Entry x:Name="UsernameEntry" Placeholder="Username" PlaceholderColor="AliceBlue" TextColor="White" FontSize="16"/>
+            </Border>
+
+            <!-- Email Entry -->
+            <Border BackgroundColor="{StaticResource CardBg}" Padding="15" StrokeShape="RoundRectangle 15">
+                <Entry x:Name="EmailEntry" Placeholder="Email" PlaceholderColor="AliceBlue" TextColor="White" FontSize="16" Keyboard="Email"/>
+            </Border>
+
+            <!-- Password Entry -->
+            <Border BackgroundColor="{StaticResource CardBg}" Padding="15" StrokeShape="RoundRectangle 15">
+                <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" PlaceholderColor="AliceBlue" TextColor="White" FontSize="16"/>
+            </Border>
+
+            <!-- Confirm Password Entry -->
+            <Border BackgroundColor="{StaticResource CardBg}" Padding="15" StrokeShape="RoundRectangle 15">
+                <Entry x:Name="ConfirmPasswordEntry" Placeholder="Confirm Password" IsPassword="True" PlaceholderColor="AliceBlue" TextColor="White" FontSize="16"/>
+            </Border>
+
+            <!-- Signup Button -->
+            <Button Text="Sign Up" 
+                    BackgroundColor="{StaticResource IncomeGreen}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    Clicked="OnSignupClicked"
+                    Margin="0,10,0,0"/>
+
+            <!-- Login Link -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Already have an account?" TextColor="AliceBlue" FontSize="14"/>
+                <Label Text="Login" TextColor="{StaticResource ChartPurple}" FontSize="14" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
